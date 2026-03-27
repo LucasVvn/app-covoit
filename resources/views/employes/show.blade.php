@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container mt-4">
-@include('components.breadcrumb')
+    @include('components.breadcrumb')
     <h4 class="mb-3"><u>Profil Employé</u></h4>
 
     @include('components.employe-info', ['employe' => $employe])
@@ -16,13 +16,17 @@
         <button class="btn btn-warning btn-sm me-3">Verifier</button>
         <strong>YES/NO</strong>
     </div>
+    @if(session('bus_error'))
+    <div style="color: red;">{{ session('bus_error') }}</div>
+    @endif
 
+    @forelse($employe->voitures as $voiture)
     <div class="d-flex align-items-center mb-2">
-        <strong class="me-3">Voiture 1</strong>
-        <a href="{{ route('voitures.show', $employe->id) }}" class="btn btn-success btn-sm" style="background-color: #20c997; border-color: #20c997;">Voir</a>    </div>
-    <div class="d-flex align-items-center">
-        <strong class="me-3">Voiture 2</strong>
-        <a href="{{ route('voitures.show', $employe->id) }}" class="btn btn-success btn-sm" style="background-color: #20c997; border-color: #20c997;">Voir</a>
+        <strong class="me-3">{{ $voiture->modele ?? 'Véhicule sans modèle' }}</strong>
+        <a href="{{ route('voitures.show', $voiture->id) }}" class="btn btn-success btn-sm" style="background-color: #20c997; border-color: #20c997;">Voir</a>
     </div>
+    @empty
+    <p class="text-muted">Aucune voiture enregistrée pour cet employé.</p>
+    @endforelse
 </div>
 @endsection

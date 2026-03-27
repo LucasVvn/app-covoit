@@ -21,7 +21,7 @@
             </tr>
             <tr>
                 <th>NbVoiture</th>
-                <td>{{ $employe->nbVoiture ?? 'NbVoiture' }}</td>
+                <td>{{ $employe->countVoitures() }}</td>
             </tr>
         </tbody>
     </table>

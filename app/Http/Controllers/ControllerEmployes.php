@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Employe;
 
 use Illuminate\Http\Request;
@@ -27,17 +28,16 @@ class ControllerEmployes extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        
-    }
+    public function store(Request $request) {}
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        $employe = Employe::findOrFail($id);
+        $employe = Employe::with('voitures')->findOrFail($id);
+
+        // On peut maintenant utiliser $employe->statut ou $employe->countVoitures()
         return view('employes.show', compact('employe'));
     }
 
